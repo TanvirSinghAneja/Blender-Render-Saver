@@ -42,6 +42,7 @@ Once your project is ready, make a few changes to prepare it for rendering.
 2. Change the render engine to **Cycles**.
 3. Scroll down to **Performance**.
 4. Under Final Render, enable **Persistent Data**.
+<img width="335" height="327" alt="image" src="https://github.com/user-attachments/assets/83dc26e9-94e0-4588-bc7d-f621df192182" />
 
 Persistent Data allows Blender to reuse certain data between frames instead of calculating everything from scratch. This can help improve animation rendering performance.
 
@@ -52,6 +53,7 @@ Before moving to Google Drive:
 1. Go to **File → External Data**.
 2. Select **Pack Resources**.
 3. Save your Blender file again.
+<img width="627" height="628" alt="image" src="https://github.com/user-attachments/assets/a951dbba-4a94-401b-97de-efa17d0b5c23" />
 
 This ensures that external resources, such as textures, are included with your project.
 
@@ -79,6 +81,7 @@ Before connecting, open the dropdown beside the Connect button.
 2. Under Hardware accelerator, select **T4 GPU**, if available.
 3. Save your settings.
 4. Click **Connect**.
+<img width="752" height="758" alt="image" src="https://github.com/user-attachments/assets/cc5e1a09-ef5e-4ed2-9891-4a388c0d8f8d" />
 
 This gives your notebook access to Google's GPU hardware when available.
 
@@ -103,11 +106,12 @@ Once connected:
 4. Find the `Blender` folder you created.
 5. Click the three dots beside your `.blend` file.
 6. Select **Copy path**.
+<img width="507" height="452" alt="image" src="https://github.com/user-attachments/assets/1d998300-41ff-46e5-acc1-2cb5a556cf54" />
 
 Now paste the path into the script:
 
 ```python
-BLEND_FILE = '/content/drive/MyDrive/Blender/Backroom.blend'
+BLEND_FILE = 'Paste your Blender file path here'
 ```
 
 Next, define where you want your rendered frames to be saved:
@@ -121,8 +125,8 @@ The `####` tells Blender to number the frames automatically.
 You can also change the frame range:
 
 ```python
-START_FRAME = 39
-END_FRAME = 250
+START_FRAME = 1
+END_FRAME = 5
 ```
 
 I recommend starting with a small range of around 5 frames to make sure everything works correctly.
@@ -136,6 +140,16 @@ Open `blender.py` from this repository and copy its contents into a Colab code c
 Before running it, check the Blender version mentioned in the download URL.
 
 My script currently downloads Blender 5.3.0. If you are using another version, update the download URL and extracted folder name accordingly.
+
+For example:
+
+If you are using Blender 4.5.0 instead of 5.3.0:
+
+Change Blender5.3 in the download URL to the correct release folder for your version.
+
+Change blender-5.3.0-linux-x64 to blender-4.5.0-linux-x64 in the extraction command.
+
+Now run the code.
 
 Now run the code.
 
@@ -174,6 +188,24 @@ Here were my results:
 That's a substantial improvement!
 
 These results are from my own testing. Actual performance will vary depending on the complexity of your scene, render settings and available GPU.
+
+## Final Results — Quality Comparison
+
+I tested this project using the **Backroom tutorial by Blender Guru**.
+
+Below are two renders of the same scene:
+
+**Local Blender Rendering**
+
+<img width="1920" height="1080" alt="frame_0001" src="https://github.com/user-attachments/assets/0a494c09-3de7-4a25-a19c-3c455f081867" />
+
+**Google Colab T4 Rendering**
+
+<img width="1920" height="1080" alt="frame_0001" src="https://github.com/user-attachments/assets/b942fba2-45ef-4ff4-8498-dd3cd8682487" />
+
+As you can see, there is no noticeable difference in visual quality between the two renders.
+
+The objective was to reduce rendering time without compromising the final output quality.
 
 ## Google Colab Usage Limits
 
