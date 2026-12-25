@@ -151,8 +151,6 @@ Change blender-5.3.0-linux-x64 to blender-4.5.0-linux-x64 in the extraction comm
 
 Now run the code.
 
-Now run the code.
-
 The script will:
 
 1. Remove any previous Blender downloads or incomplete extractions.
